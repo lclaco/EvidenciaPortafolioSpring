@@ -7,7 +7,6 @@ import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import com.security.service.MiServicioUsuario;
 
@@ -23,11 +22,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.authorizeRequests(authorize -> authorize.mvcMatchers("/", "/nosotros", "/contacto","/admin/instalar").permitAll() //vista publicas
+		http.authorizeRequests(authorize -> authorize.mvcMatchers("/", "/nosotros", "/contacto").permitAll() //vista publicas
 
-				.mvcMatchers("/admin/index", "/admin/reporte").hasAuthority("ADMIN").anyRequest().authenticated())//vista privadas
+				.mvcMatchers("/admin/**").hasAuthority("ADMIN").anyRequest().authenticated())//vista privadas
 				.formLogin(form -> form.loginPage("/ingreso").defaultSuccessUrl("/",true).permitAll())				//formulario
-				.logout(logout -> logout.logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET")));	//salida
+				.logout(logout -> logout.logoutUrl("/logout"));	//salida
 	}
 
 	@Override
